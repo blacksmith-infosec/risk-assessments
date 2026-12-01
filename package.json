@@ -14,7 +14,7 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@amplitude/analytics-browser": "^2.49.4",
-    "i18next": "^27.0.1",
+    "i18next": "^27.2.10",
     "i18next-browser-languagedetector": "^8.3.1",
     "prop-types": "15.8.1",
     "react": "19.3.1",
