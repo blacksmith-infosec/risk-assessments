@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { certificateScanner, interpretCertificateResult } from './certificateScanner';
 import * as domainChecks from '../domainChecks';
 
@@ -12,6 +12,15 @@ beforeEach(() => {
 });
 
 describe('certificateScanner', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2025-01-01T00:00:00Z'));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('should have correct scanner metadata', () => {
     expect(certificateScanner.id).toBe('certificates');
     expect(certificateScanner.label).toBe('certificates.label');
@@ -72,9 +81,7 @@ describe('certificateScanner', () => {
 
     const result = await certificateScanner.run('example.com');
 
-    expect(result.issues?.some((issue) => issue.includes('expires in 20 day') && issue.includes('renewal soon'))).toBe(
-      true
-    );
+    expect(result.issues).toContain('Certificate for example.com expires in 20 days - plan renewal soon');
   });
 
   it('should detect self-signed certificates', async () => {
