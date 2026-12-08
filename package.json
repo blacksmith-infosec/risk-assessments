@@ -39,7 +39,7 @@
     "eslint": "^10.0.3",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "jsdom": "^31.0.1",
     "vite": "^8.4.1",
     "vitest": "^5.0.0"
